@@ -16,14 +16,14 @@ let input = "";
 document.addEventListener('keypress',function(e){
     input += String.fromCharCode(e.keyCode).toLowerCase();
 
-    for (const command in hiddenCommands) {
+    for (const command of hiddenCommands.keys()) {
         if(input.endsWith(command)) {
             // Broadcast new command being executed
             const newCommandBroadcast = new Event('web-hidden-commands-new-command-executed');
             document.dispatchEvent(newCommandBroadcast);
 
             // Broadcast specific command
-            const commandEventName = hiddenCommands[command];
+            const commandEventName = hiddenCommands.get(command);
             const event = new Event(commandEventName);
             document.dispatchEvent(event);
         }
